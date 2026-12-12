@@ -25,8 +25,8 @@
   },
   {
     "remote": "github",
-    "repository": "goofyshwetank/ims",
+    "repository": "n3ptune-plan3t/ims",
     "target_path": "packages/apps/PhhIms",
-    "branch": "main"
+    "branch": "test-conference"
   }
 ]
