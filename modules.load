@@ -104,7 +104,6 @@ tuihw.ko
 tuihw-inf.ko
 s2mpu15_mfd.ko
 s2mpa05_mfd.ko
-nfc_sec.ko
 dma-buf-container.ko
 samsung_dma_heap.ko
 ufs-exynos-core.ko
