@@ -319,7 +319,7 @@
 
          @see https://www.w3.org/TR/SVG/paths.html#PathData
          -->
-    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,0 H -25.6‬ V 22.75555555555556 H 25.6‬ V 0 H 0 Z @dp</string>
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,0 H -25.6 V 22.75555555555556 H 25.6 V 0 H 0 Z @dp</string>
 
    <!-- Flag indicating whether the current device allows sms service.
          If true, this means that the device supports both sending and

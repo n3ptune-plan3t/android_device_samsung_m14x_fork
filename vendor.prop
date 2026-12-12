@@ -1,2 +1,5 @@
 ## Bluetooth
 bluetooth.device.default_name=Galaxy F14 5G
+
+## Media
+media.stagefright.thumbnail.prefer_hw_codecs=false

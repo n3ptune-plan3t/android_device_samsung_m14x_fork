@@ -242,7 +242,6 @@ sec_debug_hardlockup_info.ko
 sec_debug_sched_report.ko
 dropdump.ko
 usdm-panel-tft-common.ko
-mcd-panel-nt36672c_a14x_01.ko
 mcd-panel-ft8720_m14x_01.ko
 mcd-panel-nt36672c_m14x_00.ko
 vbus_notifier.ko
