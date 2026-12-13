@@ -1,0 +1,58 @@
+name: Validate Android 17 (lineage-24.0) Device & Common Trees
+
+on:
+  push:
+    branches: [lineage-24.0]
+  workflow_dispatch:
+
+jobs:
+  validate-a17:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout m14x (lineage-24.0)
+        uses: actions/checkout@v4
+        with:
+          path: m14x
+
+      - name: Checkout s5e8535-common (lineage-24.0)
+        uses: actions/checkout@v4
+        with:
+          repository: n3ptune-plan3t/android_device_samsung_s5e8535-common
+          ref: lineage-24.0
+          path: s5e8535-common
+
+      - name: Install XML & Android build-tools dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxml2-utils jq unzip curl
+
+      - name: Validate XML, VINTF manifests, and crdroid.dependencies JSON
+        run: |
+          jq empty m14x/crdroid.dependencies
+          find m14x s5e8535-common -name "*.xml" -print0 | xargs -0 xmllint --noout
+          echo "All XML and JSON files are well-formed."
+
+      - name: Install Android SDK platform-35 & build-tools (aapt2)
+        run: |
+          sudo apt-get install -y openjdk-17-jdk-headless
+          mkdir -p "$HOME/android-sdk/cmdline-tools"
+          curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline.zip
+          unzip -q /tmp/cmdline.zip -d "$HOME/android-sdk/cmdline-tools"
+          mv "$HOME/android-sdk/cmdline-tools/cmdline-tools" "$HOME/android-sdk/cmdline-tools/latest"
+          yes | "$HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$HOME/android-sdk" "platforms;android-35" "build-tools;35.0.0" >/dev/null
+
+      - name: Compile-test m14x RRO overlays with aapt2
+        run: |
+          AAPT2="$HOME/android-sdk/build-tools/35.0.0/aapt2"
+          ANDROID_JAR="$HOME/android-sdk/platforms/android-35/android.jar"
+          for rro in m14x/overlay/*Overlay* m14x/overlay/TelephonyResDevice; do
+            echo "=== Compiling RRO: $rro ==="
+            mkdir -p "/tmp/rro_out/$(basename "$rro")"
+            "$AAPT2" compile --dir "$rro/res" -o "/tmp/rro_out/$(basename "$rro")/res.zip"
+            "$AAPT2" link \
+              -o "/tmp/rro_out/$(basename "$rro")/out.apk" \
+              -I "$ANDROID_JAR" \
+              --manifest "$rro/AndroidManifest.xml" \
+              "/tmp/rro_out/$(basename "$rro")/res.zip"
+            echo "OK: $(basename "$rro")"
+          done
