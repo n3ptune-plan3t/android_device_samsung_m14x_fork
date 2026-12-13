@@ -43,7 +43,13 @@ PRODUCT_COPY_FILES += \
     $(VENDOR_PATH)/proprietary/vendor/firmware/nt36672_m14x_csot_mp.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/nt36672_m14x_csot_mp.bin
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay
+PRODUCT_PACKAGES += \
+    FrameworkResOverlayDevice \
+    SettingsProviderOverlayDevice \
+    CarrierConfigOverlayDevice \
+    TelephonyResDevice
+
+PRODUCT_ENFORCE_RRO_TARGETS += *
 
 # Official builds ship without GApps. Personal builds export WITH_GMS=true.
 ifeq ($(WITH_GMS),true)
