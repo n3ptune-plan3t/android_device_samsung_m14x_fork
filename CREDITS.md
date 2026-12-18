@@ -19,6 +19,7 @@ Master attribution log for all **Samsung Galaxy F14 5G (`m14x` / `SM-E146B`)** r
 | `b8f0453` / `017ec35` | `lineage-23.2`, `lineage-24.0` | Shim `libvkmanager_vendor` and `libengmode_client` | `devhunter1/android_device_samsung_s5e8535-common` (`5cb1e65f`, `ac932c9f`) — co-authored by ExtremeXT & Majaahh |
 | `bab2094` | `lineage-24.0` | Remove composer 2.4 from VINTF | `devhunter1/android_device_samsung_s5e8535-common` (`198df608`) |
 | `aaa2cd9` | `lineage-24.0` | Switch to stock thermal HAL & SELinux rules (fixed `;;` typo, added `vendor_thermal_prop`) | `devhunter1/android_device_samsung_s5e8535-common` (`1c059683`) |
+| `49a6d4d` | `lineage-24.0` | Convert `s5e8535-common` legacy overlays to RRO (`priority=100`, keeping all existing values) | `devhunter1/android_device_samsung_s5e8535-common` (`6d5942af`, adapted) |
 | `bab2094` | `lineage-24.0` | Add `gralloc4` Soong namespace | `devhunter1/android_device_samsung_s5e8535-common` (`80f7cbc5`) |
 | `bab2094` | `lineage-24.0` | Enable `SkiaVk` RenderEngine, GPU profiler support, and `gs201` vsync durations | `devhunter1/android_device_samsung_s5e8535-common` (`e2b48fc6`, `5262dc2b`, `08e39338`) |
 | `bab2094` | `lineage-24.0` | Switch `lineage-24.0` to 64-bit only | `devhunter1/android_device_samsung_s5e8535-common` (`03e94996`) |
