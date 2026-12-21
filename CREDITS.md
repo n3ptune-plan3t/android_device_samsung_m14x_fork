@@ -5,6 +5,7 @@ Master attribution log for all **Samsung Galaxy F14 5G (`m14x` / `SM-E146B`)** r
 ## Base Trees & Upstream Maintainers
 - **[`goofyshwetank`](https://github.com/goofyshwetank)** — Primary fork base for `android_device_samsung_m14x_fork`, `android_device_samsung_s5e8535-common`, `android_kernel_samsung_s5e8_fork535`, `android_vendor_samsung_m14x`, `android_device_samsung_slsi_sepolicy`, `ims` (`PhhIms`), and Exynos graphics/config repos.
 - **[`devhunter1`](https://github.com/devhunter1)** — Common `s5e8535` Android 16/17 bring-up (`android_device_samsung_s5e8535-common`, `android_vendor_samsung_s5e8535-common`, `android_hardware_samsung_slsi-linaro_exynos`, `android_device_samsung_slsi_sepolicy`).
+- **[`mrpankaj24`](https://github.com/mrpankaj24)** — Multilib Android 16 `android_vendor_samsung_s5e8535-common` (`lineage-23.2-binary_g`) base.
 - **[`ExtremeXT`](https://github.com/ExtremeXT)** & **Majaahh** — Co-authors of the `libvkmanager_vendor` and `libengmode_client` shims ported from `devhunter1/android_device_samsung_s5e8535-common`.
 - **[LineageOS](https://github.com/LineageOS)** — Base framework, `android_hardware_samsung`, `exynos5`, `sgpu`, `interfaces`, `openmax`, `codec2`, `libbt`, and `scsc_wifibt` HALs.
 - **[crDroid Android](https://github.com/crdroidandroid)** — ROM source (`16.0` / crDroid 12.14).
@@ -25,15 +26,22 @@ Master attribution log for all **Samsung Galaxy F14 5G (`m14x` / `SM-E146B`)** r
 | `483005e` | `lineage-24.0` | Duplicate `/dev/goodix_fp` sepolicy cleanup, common `wpa_supplicant.conf`, `libssl-v33` | `devhunter1/android_device_samsung_s5e8535-common` (`ddeb65b3`, `b929ae02`, `391147fb`) |
 | `e3a3c44` / `29081f1` | `lineage-23.2`, `lineage-24.0` | Add `vendor.samsung.hardware.thermal@1.0::ISehThermal/default` to FCM | Local build fix |
 | `763ad31` / `01c2898` | `lineage-23.2`, `lineage-24.0` | Add missing HyPer stubs (`hyper_acquire`, `hyper_setProcName`, `hyper_getSupportedFrequency`) to `libhypervintf` | Local build fix |
+| `4eabd1c`, `824c9f1` / `aaa2cd9` | `lineage-23.2`, `lineage-24.0` | Switch to stock Samsung thermal HAL (`ISehThermal`) and SELinux rules; drop duplicate `vendor_thermal_prop` | `devhunter1/android_device_samsung_s5e8535-common` (`1c059683`) + local sepolicy fix |
 | `ea520dd`, `90f864c`, `07b6a09`, `be7d0c0`, `3b59bbd`, `25d614a`, `aa6ca4c` | `lineage-23.2`, `lineage-24.0` | Touch recovery, powerhint cleanup, 4 GB RAM / 3 GB ZRAM / MGLRU tuning, Wi-Fi country, codec2, secradio permissions | `goofyshwetank/android_device_samsung_s5e8535-common` |
 
 ### `android_vendor_samsung_m14x`
 - Base blobs and patches (`c2ff486`, `1824825`, `3de1fca`, `b120f00`, `fc39401`, etc.): **`goofyshwetank/android_vendor_samsung_m14x`**.
 - `768c6ee` (`lineage-23.2`): Drop duplicate `vendor.samsung.hardware.thermal@1.0` (provided by `vendor/samsung/s5e8535-common`) and switch `libswdap` to 64-bit.
+- `fb71882`, `71f683f` (`lineage-23.2`): Update TEE trustlets, KeyMint, RIL, and `vendor/build.prop` to stock `E146BXXSEDZI1` (Binary `E`).
+- `8e49df9` (`lineage-23.2`): Restore 32-bit `libswdap` (`compile_multilib: "both"`) for multilib `vendor/samsung/s5e8535-common`.
+
+### `android_vendor_samsung_s5e8535-common`
+- `353b526` (`lineage-23.2`, `lineage-23.2-edzi1`): Multilib Android 16 base from **`mrpankaj24/android_vendor_samsung_s5e8535-common`** (`lineage-23.2-binary_g`), updated with stock `E146BXXSEDZI1` (Binary `E`) RIL/KeyMint binaries and stock Samsung thermal HAL.
 
 ### `android_hardware_samsung_slsi-linaro_exynos`
 - Forked from **`devhunter1/android_hardware_samsung_slsi-linaro_exynos`** (upstream LineageOS).
 - `63e9d0c` (`lineage-23.2`) / `d2f08ec` (`lineage-24.0`): Pin `audiohal_comv1` and `libaudioproxy` to `compile_multilib: "64"`.
+- `4740d19` (`lineage-23.2`): Revert `63e9d0c` to restore multilib `audiohal_comv1` and `libaudioproxy`.
 
 ### `android_kernel_samsung_s5e8_fork535`
 - Base kernel tree and KernelSU-Next v3.4.2 manual hooks (`e706ff4`, `027606a`, `3da9d22`): **`goofyshwetank/android_kernel_samsung_s5e8_fork535`**.
