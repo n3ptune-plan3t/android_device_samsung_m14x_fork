@@ -25,7 +25,7 @@
   },
   {
     "remote": "github",
-    "repository": "devhunter1/android_vendor_samsung_s5e8535-common",
+    "repository": "n3ptune-plan3t/android_vendor_samsung_s5e8535-common",
     "target_path": "vendor/samsung/s5e8535-common",
     "branch": "lineage-24.0"
   },
