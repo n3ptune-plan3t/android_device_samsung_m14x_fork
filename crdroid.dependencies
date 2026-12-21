@@ -21,7 +21,7 @@
     "remote": "github",
     "repository": "n3ptune-plan3t/android_vendor_samsung_m14x",
     "target_path": "vendor/samsung/m14x",
-    "branch": "lineage-23.2"
+    "branch": "lineage-24.0"
   },
   {
     "remote": "github",
