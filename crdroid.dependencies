@@ -35,9 +35,9 @@
     "branch": "crdroid12"
   },
   {
-    "repository": "LineageOS/android_hardware_samsung",
+    "repository": "n3ptune-plan3t/android_hardware_samsung",
     "target_path": "hardware/samsung",
-    "branch": "lineage-23.2"
+    "branch": "crdroid12"
   },
   {
     "repository": "LineageOS/android_hardware_samsung_slsi_libbt",
